@@ -1,12 +1,131 @@
 import 'package:kiwoom_open_api_rest/src/core/types.dart';
 
+const String _officialGuideUrl =
+    'https://openapi.kiwoom.com/m/guide/apiguide?dummyVal=0';
+
+const String _verifiedAt = '2026-03-02';
+
+const EndpointProvenance _pKa10001 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'stock-info',
+  trName: 'Stock basic info',
+);
+
+const EndpointProvenance _pKa10099 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'stock-info',
+  trName: 'Stock summary list',
+);
+
+const EndpointProvenance _pKa10004 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'market-condition',
+  trName: 'Stock quote',
+);
+
+const EndpointProvenance _pKa10006 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'market-condition',
+  trName: 'Stock price',
+);
+
+const EndpointProvenance _pKa10079 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'chart',
+  trName: 'Stock tick chart',
+);
+
+const EndpointProvenance _pKa10080 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'chart',
+  trName: 'Stock minute chart',
+);
+
+const EndpointProvenance _pKa10081 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'chart',
+  trName: 'Stock daily chart',
+);
+
+const EndpointProvenance _pKa10075 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'account',
+  trName: 'Unexecuted orders',
+);
+
+const EndpointProvenance _pKa10076 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'account',
+  trName: 'Executed orders',
+);
+
+const EndpointProvenance _pKt00004 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'account',
+  trName: 'Account evaluation status',
+);
+
+const EndpointProvenance _pKt10000 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'order',
+  trName: 'Buy order',
+);
+
+const EndpointProvenance _pKt10001 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'order',
+  trName: 'Sell order',
+);
+
+const EndpointProvenance _pKt10002 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'order',
+  trName: 'Modify order',
+);
+
+const EndpointProvenance _pKt10003 = EndpointProvenance(
+  source: 'kiwoom-openapi-official',
+  docUrl: _officialGuideUrl,
+  verifiedAt: _verifiedAt,
+  category: 'order',
+  trName: 'Cancel order',
+);
+
 class KiwoomEndpoints {
   const KiwoomEndpoints._();
 
-  static const KiwoomEndpointDefinition getStockInfo = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockInfo =
+      KiwoomEndpointDefinition(
     methodName: 'getStockInfo',
     path: '/api/dostk/stkinfo',
     apiId: 'ka10001',
+    provenance: _pKa10001,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
     },
@@ -21,10 +140,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockInfoSummary = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockInfoSummary =
+      KiwoomEndpointDefinition(
     methodName: 'getStockInfoSummary',
     path: '/api/dostk/stkinfo',
     apiId: 'ka10099',
+    provenance: _pKa10099,
     bodyMap: <String, String>{
       'mrkt_tp': 'mrktTp',
     },
@@ -39,10 +160,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockQuote = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockQuote =
+      KiwoomEndpointDefinition(
     methodName: 'getStockQuote',
     path: '/api/dostk/mrkcond',
     apiId: 'ka10004',
+    provenance: _pKa10004,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
     },
@@ -57,10 +180,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockPrice = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockPrice =
+      KiwoomEndpointDefinition(
     methodName: 'getStockPrice',
     path: '/api/dostk/mrkcond',
     apiId: 'ka10006',
+    provenance: _pKa10006,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
     },
@@ -75,10 +200,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockTick = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockTick =
+      KiwoomEndpointDefinition(
     methodName: 'getStockTick',
     path: '/api/dostk/chart',
     apiId: 'ka10079',
+    provenance: _pKa10079,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
       'tic_scope': 'ticScope',
@@ -97,10 +224,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockMinute = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockMinute =
+      KiwoomEndpointDefinition(
     methodName: 'getStockMinute',
     path: '/api/dostk/chart',
     apiId: 'ka10080',
+    provenance: _pKa10080,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
       'tic_scope': 'ticScope',
@@ -119,10 +248,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockDaily = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockDaily =
+      KiwoomEndpointDefinition(
     methodName: 'getStockDaily',
     path: '/api/dostk/chart',
     apiId: 'ka10081',
+    provenance: _pKa10081,
     bodyMap: <String, String>{
       'stk_cd': 'stkCd',
       'base_dt': 'baseDt',
@@ -141,10 +272,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getUnexecuted = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getUnexecuted =
+      KiwoomEndpointDefinition(
     methodName: 'getUnexecuted',
     path: '/api/dostk/acnt',
     apiId: 'ka10075',
+    provenance: _pKa10075,
     bodyMap: <String, String>{
       'all_stk_tp': 'allStkTp',
       'trde_tp': 'trdeTp',
@@ -169,6 +302,7 @@ class KiwoomEndpoints {
     methodName: 'getExecuted',
     path: '/api/dostk/acnt',
     apiId: 'ka10076',
+    provenance: _pKa10076,
     bodyMap: <String, String>{
       'qry_tp': 'qryTp',
       'sell_tp': 'sellTp',
@@ -191,10 +325,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getAccountEvaluationStatus = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getAccountEvaluationStatus =
+      KiwoomEndpointDefinition(
     methodName: 'getAccountEvaluationStatus',
     path: '/api/dostk/acnt',
     apiId: 'kt00004',
+    provenance: _pKt00004,
     bodyMap: <String, String>{
       'qry_tp': 'qryTp',
       'dmst_stex_tp': 'dmstStexTp',
@@ -211,10 +347,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition requestBuyOrder = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition requestBuyOrder =
+      KiwoomEndpointDefinition(
     methodName: 'requestBuyOrder',
     path: '/api/dostk/ordr',
     apiId: 'kt10000',
+    provenance: _pKt10000,
     bodyMap: <String, String>{
       'dmst_stex_tp': 'dmstStexTp',
       'stk_cd': 'stkCd',
@@ -239,10 +377,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition requestSellOrder = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition requestSellOrder =
+      KiwoomEndpointDefinition(
     methodName: 'requestSellOrder',
     path: '/api/dostk/ordr',
     apiId: 'kt10001',
+    provenance: _pKt10001,
     bodyMap: <String, String>{
       'dmst_stex_tp': 'dmstStexTp',
       'stk_cd': 'stkCd',
@@ -267,10 +407,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition requestModifyOrder = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition requestModifyOrder =
+      KiwoomEndpointDefinition(
     methodName: 'requestModifyOrder',
     path: '/api/dostk/ordr',
     apiId: 'kt10002',
+    provenance: _pKt10002,
     bodyMap: <String, String>{
       'dmst_stex_tp': 'dmstStexTp',
       'orig_ord_no': 'origOrdNo',
@@ -295,10 +437,12 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition requestCancelOrder = KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition requestCancelOrder =
+      KiwoomEndpointDefinition(
     methodName: 'requestCancelOrder',
     path: '/api/dostk/ordr',
     apiId: 'kt10003',
+    provenance: _pKt10003,
     bodyMap: <String, String>{
       'dmst_stex_tp': 'dmstStexTp',
       'orig_ord_no': 'origOrdNo',
@@ -317,5 +461,29 @@ class KiwoomEndpoints {
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
+  );
+
+  static const List<KiwoomEndpointDefinition> all = <KiwoomEndpointDefinition>[
+    getStockInfo,
+    getStockInfoSummary,
+    getStockQuote,
+    getStockPrice,
+    getStockTick,
+    getStockMinute,
+    getStockDaily,
+    getUnexecuted,
+    getExecuted,
+    getAccountEvaluationStatus,
+    requestBuyOrder,
+    requestSellOrder,
+    requestModifyOrder,
+    requestCancelOrder,
+  ];
+
+  static final Map<String, KiwoomEndpointDefinition> byApiId =
+      Map<String, KiwoomEndpointDefinition>.unmodifiable(
+    <String, KiwoomEndpointDefinition>{
+      for (final endpoint in all) endpoint.apiId: endpoint,
+    },
   );
 }

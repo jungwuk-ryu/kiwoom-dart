@@ -54,6 +54,7 @@ class KiwoomEndpointDefinition {
     required this.methodName,
     required this.path,
     required this.apiId,
+    required this.provenance,
     required this.bodyMap,
     this.headerParamMap = const <String, String>{},
     this.params = const <KiwoomEndpointParam>[],
@@ -62,9 +63,28 @@ class KiwoomEndpointDefinition {
   final String methodName;
   final String path;
   final String apiId;
+  final EndpointProvenance provenance;
   final Map<String, String> bodyMap;
   final Map<String, String> headerParamMap;
   final List<KiwoomEndpointParam> params;
+}
+
+class EndpointProvenance {
+  const EndpointProvenance({
+    required this.source,
+    required this.docUrl,
+    required this.verifiedAt,
+    required this.category,
+    required this.trName,
+    this.notes = '',
+  });
+
+  final String source;
+  final String docUrl;
+  final String verifiedAt;
+  final String category;
+  final String trName;
+  final String notes;
 }
 
 class KiwoomPreparedRequest {

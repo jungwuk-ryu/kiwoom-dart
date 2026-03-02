@@ -12,5 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
+      - run: dart run tool/verify_official_metadata.dart
       - run: dart analyze
       - run: dart test --coverage=coverage

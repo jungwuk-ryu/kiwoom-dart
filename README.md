@@ -10,6 +10,8 @@ Dart/Flutter wrapper for Kiwoom Open API REST.
 - Continuation paging helper (`cont-yn` / `next-key`)
 - Retry and rate-limit handling
 - Order safety guards (`dryRun`, idempotency key, amount/quantity limits)
+- Official-doc provenance attached to each endpoint metadata item
+- Metadata manifest/signature verification for cleanroom traceability
 
 ## Quick Start
 
@@ -30,3 +32,16 @@ print(quote.body);
 
 - v0.1.x: REST core MVP
 - WebSocket realtime support is planned for v0.2.x
+
+## Cleanroom Source Policy
+
+- The only specification source is the Kiwoom official API guide:
+  - `https://openapi.kiwoom.com/m/guide/apiguide?dummyVal=0`
+- Endpoint metadata includes provenance (`source`, `docUrl`, `verifiedAt`).
+- Metadata integrity is verified with:
+
+```bash
+dart run tool/verify_official_metadata.dart
+```
+
+See [`docs/cleanroom_policy.md`](docs/cleanroom_policy.md) for full policy.

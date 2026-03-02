@@ -2,6 +2,7 @@
 
 - [ ] `dart analyze` passes
 - [ ] `dart test` passes
+- [ ] `dart run tool/verify_official_metadata.dart` passes
 - [ ] All order safety checks enabled for production
 - [ ] API keys are provided via secure secret manager
 - [ ] `mock` environment replaced with `prod`

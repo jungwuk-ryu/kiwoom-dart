@@ -4,6 +4,7 @@ export 'src/core/errors.dart';
 export 'src/core/types.dart';
 export 'src/kiwoom/client.dart';
 export 'src/kiwoom/metadata/endpoints.dart';
+export 'src/kiwoom/metadata/manifest.dart';
 export 'src/kiwoom/domains/account_domain.dart';
 export 'src/kiwoom/domains/chart_domain.dart';
 export 'src/kiwoom/domains/market_domain.dart';
