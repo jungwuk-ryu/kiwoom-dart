@@ -1,5 +1,3 @@
-library kiwoom_open_api_rest;
-
 export 'src/auth/kiwoom_auth.dart';
 export 'src/auth/token_provider.dart';
 export 'src/core/errors.dart';

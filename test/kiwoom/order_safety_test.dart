@@ -68,8 +68,8 @@ void main() {
         idempotencyKey: 'dup-key',
       );
 
-      await expectLater(
-        client.order.buy(
+      expect(
+        () => client.order.buy(
           dmstStexTp: 'KRX',
           stkCd: '005930',
           ordQty: 1,
@@ -92,8 +92,8 @@ void main() {
         httpClient: mock,
       );
 
-      await expectLater(
-        client.order.buy(
+      expect(
+        () => client.order.buy(
           dmstStexTp: 'KRX',
           stkCd: '005930',
           ordQty: 10,
