@@ -1,0 +1,15 @@
+name: kiwoom_open_api_rest
+description: Dart/Flutter wrapper for Kiwoom Open API REST
+version: 0.1.0-dev.1
+homepage: https://github.com/your-org/dart-kiwoom
+repository: https://github.com/your-org/dart-kiwoom
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  http: ^1.2.1
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.25.2
