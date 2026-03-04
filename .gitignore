@@ -7,3 +7,7 @@ coverage/
 .vscode/
 *.iml
 *.log
+
+# Forced feedback loop artifacts
+kb/
+work-log.md

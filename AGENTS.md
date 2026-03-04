@@ -16,6 +16,7 @@
 - `dart test` - run all tests.
 - `dart test --coverage=coverage` - CI-style test run with coverage output.
 - `dart run tool/verify_official_metadata.dart` - verify metadata manifest and official-doc provenance.
+- `dart run tool/preflight.dart` - run metadata verify, analyze, and tests in one command.
 - `dart run example/main.dart` - run the local example (defaults to mock environment).
 
 ## Coding Style & Naming Conventions

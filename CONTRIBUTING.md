@@ -7,6 +7,10 @@
 3. Run `dart analyze`
 4. Run `dart test`
 
+Or run all validation steps at once:
+
+- `dart run tool/preflight.dart`
+
 ## Commit style
 
 Use Conventional Commits:

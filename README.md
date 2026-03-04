@@ -1,5 +1,7 @@
 # kiwoom_open_api_rest
 
+[English](README.md) | [한국어](README.ko.md)
+
 Dart/Flutter wrapper for Kiwoom Open API REST.
 
 ## Features
@@ -26,6 +28,23 @@ final client = KiwoomClient.withCredentials(
 
 final quote = await client.market.getStockQuote(stkCd: '005930');
 print(quote.body);
+```
+
+## Development Validation
+
+Run these commands before pushing changes:
+
+```bash
+dart pub get
+dart run tool/verify_official_metadata.dart
+dart analyze
+dart test
+```
+
+Optional one-command runner:
+
+```bash
+dart run tool/preflight.dart
 ```
 
 ## Status
