@@ -4,6 +4,11 @@
 
 Dart/Flutter wrapper for Kiwoom Open API REST.
 
+## Important Notice
+
+- This package has not been published to pub.dev yet.
+- Real-world usage validation is not complete yet. Validate thoroughly in a safe environment before use.
+
 ## Features
 
 - OAuth token issue/revoke and automatic refresh
