@@ -3,8 +3,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:kiwoom_open_api_rest/src/core/errors.dart';
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
+import 'package:kiwoom_dart/src/core/errors.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
 
 class KiwoomToken {
   const KiwoomToken({

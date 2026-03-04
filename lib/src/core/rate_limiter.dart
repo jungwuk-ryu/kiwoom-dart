@@ -1,4 +1,4 @@
-import 'package:kiwoom_open_api_rest/src/core/errors.dart';
+import 'package:kiwoom_dart/src/core/errors.dart';
 
 class TokenBucketRateLimiter {
   TokenBucketRateLimiter({

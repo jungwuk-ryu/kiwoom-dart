@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.0-dev.2
+
+- Breaking: package name renamed from `kiwoom_open_api_rest` to `kiwoom_dart`.
+- Breaking: public entrypoint renamed from `lib/kiwoom_open_api_rest.dart` to `lib/kiwoom_dart.dart`.
+- Updated package metadata URLs to `https://github.com/jungwuk-ryu/kiwoom-dart`.
+- Renamed `docs/` directory to `doc/` for pub package layout convention.
+- Updated all internal/example/test/tool imports to `package:kiwoom_dart/...`.
+- Updated example and quick start snippets to read credentials from environment
+  variables (`KIWOOM_APP_KEY`, `KIWOOM_SECRET_KEY`).
+
+Migration:
+- Replace `import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';`
+  with `import 'package:kiwoom_dart/kiwoom_dart.dart';`.
+
 ## 0.1.0-dev.1
 
 - Initial implementation skeleton.

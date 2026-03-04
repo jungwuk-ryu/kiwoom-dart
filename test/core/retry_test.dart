@@ -1,5 +1,5 @@
-import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
-import 'package:kiwoom_open_api_rest/src/core/retry.dart';
+import 'package:kiwoom_dart/kiwoom_dart.dart';
+import 'package:kiwoom_dart/src/core/retry.dart';
 import 'package:test/test.dart';
 
 void main() {

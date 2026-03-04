@@ -1,4 +1,4 @@
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
 
 const String _officialGuideUrl =
     'https://openapi.kiwoom.com/m/guide/apiguide?dummyVal=0';

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
 
 typedef RetryClassifier = bool Function(Object error);
 

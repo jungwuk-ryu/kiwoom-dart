@@ -1,4 +1,4 @@
-# kiwoom_open_api_rest
+# kiwoom_dart
 
 [English](README.md) | [한국어](README.ko.md)
 
@@ -18,11 +18,15 @@
 ## 빠른 시작
 
 ```dart
-import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
+import 'dart:io';
+import 'package:kiwoom_dart/kiwoom_dart.dart';
+
+final appKey = Platform.environment['KIWOOM_APP_KEY'] ?? '';
+final secretKey = Platform.environment['KIWOOM_SECRET_KEY'] ?? '';
 
 final client = KiwoomClient.withCredentials(
-  appKey: 'YOUR_APP_KEY',
-  secretKey: 'YOUR_SECRET_KEY',
+  appKey: appKey,
+  secretKey: secretKey,
   options: const KiwoomClientOptions(env: KiwoomEnv.mock),
 );
 
@@ -63,4 +67,4 @@ dart run tool/preflight.dart
 dart run tool/verify_official_metadata.dart
 ```
 
-자세한 정책은 [`docs/cleanroom_policy.md`](docs/cleanroom_policy.md)를 참고하세요.
+자세한 정책은 [`doc/cleanroom_policy.md`](doc/cleanroom_policy.md)를 참고하세요.

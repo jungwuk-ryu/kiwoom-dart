@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:kiwoom_open_api_rest/src/auth/kiwoom_auth.dart';
+import 'package:kiwoom_dart/src/auth/kiwoom_auth.dart';
 
 abstract interface class TokenProvider {
   Future<String> getToken();

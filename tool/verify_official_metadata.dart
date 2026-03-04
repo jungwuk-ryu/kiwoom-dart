@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:kiwoom_open_api_rest/src/kiwoom/metadata/endpoints.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/metadata/manifest.dart';
+import 'package:kiwoom_dart/src/kiwoom/metadata/endpoints.dart';
+import 'package:kiwoom_dart/src/kiwoom/metadata/manifest.dart';
 
 void main() {
   final computed = computeEndpointSignature(KiwoomEndpoints.all);

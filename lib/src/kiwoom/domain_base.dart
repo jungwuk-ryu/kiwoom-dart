@@ -1,5 +1,5 @@
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/client.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
+import 'package:kiwoom_dart/src/kiwoom/client.dart';
 
 abstract class KiwoomDomainBase {
   const KiwoomDomainBase(this.client);

@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
+import 'package:kiwoom_dart/kiwoom_dart.dart';
 import 'package:test/test.dart';
 
 import '../support/fake_token_provider.dart';

@@ -1,14 +1,14 @@
 import 'package:http/http.dart' as http;
-import 'package:kiwoom_open_api_rest/src/auth/kiwoom_auth.dart';
-import 'package:kiwoom_open_api_rest/src/auth/token_provider.dart';
-import 'package:kiwoom_open_api_rest/src/core/errors.dart';
-import 'package:kiwoom_open_api_rest/src/core/http_client.dart';
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domains/account_domain.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domains/chart_domain.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domains/market_domain.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domains/order_domain.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domains/stock_info_domain.dart';
+import 'package:kiwoom_dart/src/auth/kiwoom_auth.dart';
+import 'package:kiwoom_dart/src/auth/token_provider.dart';
+import 'package:kiwoom_dart/src/core/errors.dart';
+import 'package:kiwoom_dart/src/core/http_client.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
+import 'package:kiwoom_dart/src/kiwoom/domains/account_domain.dart';
+import 'package:kiwoom_dart/src/kiwoom/domains/chart_domain.dart';
+import 'package:kiwoom_dart/src/kiwoom/domains/market_domain.dart';
+import 'package:kiwoom_dart/src/kiwoom/domains/order_domain.dart';
+import 'package:kiwoom_dart/src/kiwoom/domains/stock_info_domain.dart';
 
 class KiwoomClient {
   KiwoomClient._({

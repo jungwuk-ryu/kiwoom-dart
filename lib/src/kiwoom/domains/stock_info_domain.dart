@@ -1,6 +1,6 @@
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/domain_base.dart';
-import 'package:kiwoom_open_api_rest/src/kiwoom/metadata/endpoints.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
+import 'package:kiwoom_dart/src/kiwoom/domain_base.dart';
+import 'package:kiwoom_dart/src/kiwoom/metadata/endpoints.dart';
 
 class StockInfoDomain extends KiwoomDomainBase {
   const StockInfoDomain(super.client);

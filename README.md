@@ -1,4 +1,4 @@
-# kiwoom_open_api_rest
+# kiwoom_dart
 
 [English](README.md) | [한국어](README.ko.md)
 
@@ -18,11 +18,15 @@ Dart/Flutter wrapper for Kiwoom Open API REST.
 ## Quick Start
 
 ```dart
-import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
+import 'dart:io';
+import 'package:kiwoom_dart/kiwoom_dart.dart';
+
+final appKey = Platform.environment['KIWOOM_APP_KEY'] ?? '';
+final secretKey = Platform.environment['KIWOOM_SECRET_KEY'] ?? '';
 
 final client = KiwoomClient.withCredentials(
-  appKey: 'YOUR_APP_KEY',
-  secretKey: 'YOUR_SECRET_KEY',
+  appKey: appKey,
+  secretKey: secretKey,
   options: const KiwoomClientOptions(env: KiwoomEnv.mock),
 );
 
@@ -63,4 +67,4 @@ dart run tool/preflight.dart
 dart run tool/verify_official_metadata.dart
 ```
 
-See [`docs/cleanroom_policy.md`](docs/cleanroom_policy.md) for full policy.
+See [`doc/cleanroom_policy.md`](doc/cleanroom_policy.md) for full policy.

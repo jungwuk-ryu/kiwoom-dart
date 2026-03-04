@@ -1,4 +1,4 @@
-import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
+import 'package:kiwoom_dart/kiwoom_dart.dart';
 
 class FakeTokenProvider implements TokenProvider {
   FakeTokenProvider(this.token);

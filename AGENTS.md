@@ -1,14 +1,14 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `lib/kiwoom_open_api_rest.dart` is the public export surface.
+- `lib/kiwoom_dart.dart` is the public export surface.
 - `lib/src/core/` contains transport, retry, rate limiting, errors, and shared types.
 - `lib/src/auth/` contains OAuth and token-provider logic.
 - `lib/src/kiwoom/domains/` holds typed domain APIs (`market`, `order`, `account`, `chart`, `stock_info`).
 - `lib/src/kiwoom/metadata/` stores endpoint definitions and the signed metadata manifest.
 - `test/` mirrors runtime modules (`test/core`, `test/auth`, `test/kiwoom`).
 - `tool/verify_official_metadata.dart` validates metadata integrity and provenance.
-- `docs/` contains cleanroom and production guidance; `example/main.dart` is a runnable usage sample.
+- `doc/` contains cleanroom and production guidance; `example/main.dart` is a runnable usage sample.
 
 ## Build, Test, and Development Commands
 - `dart pub get` - install dependencies.
@@ -39,4 +39,4 @@
 
 ## Security & Configuration Tips
 - Never commit API credentials; use a secure secret manager.
-- Examples use `KiwoomEnv.mock`; before production, switch to `prod` and review order-safety and retry/rate-limit settings per `docs/production_checklist.md`.
+- Examples use `KiwoomEnv.mock`; before production, switch to `prod` and review order-safety and retry/rate-limit settings per `doc/production_checklist.md`.

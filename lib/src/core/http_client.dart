@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:kiwoom_open_api_rest/src/core/errors.dart';
-import 'package:kiwoom_open_api_rest/src/core/rate_limiter.dart';
-import 'package:kiwoom_open_api_rest/src/core/retry.dart';
-import 'package:kiwoom_open_api_rest/src/core/types.dart';
+import 'package:kiwoom_dart/src/core/errors.dart';
+import 'package:kiwoom_dart/src/core/rate_limiter.dart';
+import 'package:kiwoom_dart/src/core/retry.dart';
+import 'package:kiwoom_dart/src/core/types.dart';
 
 class KiwoomHttpClient {
   KiwoomHttpClient({
