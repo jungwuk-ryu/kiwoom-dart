@@ -8,6 +8,7 @@ class MarketDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10004` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식호가요청`
   /// - Method/Path: `POST /api/dostk/mrkcond`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=02&apiId=ka10004`
   ///
@@ -33,6 +34,7 @@ class MarketDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10006` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식시분요청`
   /// - Method/Path: `POST /api/dostk/mrkcond`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=02&apiId=ka10006`
   ///

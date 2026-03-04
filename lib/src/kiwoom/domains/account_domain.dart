@@ -8,6 +8,7 @@ class AccountDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10075` 호출 래퍼입니다.
   ///
+  /// - TR명: `미체결요청`
   /// - Method/Path: `POST /api/dostk/acnt`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=ka10075`
   ///
@@ -41,6 +42,7 @@ class AccountDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10076` 호출 래퍼입니다.
   ///
+  /// - TR명: `체결요청`
   /// - Method/Path: `POST /api/dostk/acnt`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=ka10076`
   ///
@@ -77,6 +79,7 @@ class AccountDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: kt00004` 호출 래퍼입니다.
   ///
+  /// - TR명: `계좌평가현황요청`
   /// - Method/Path: `POST /api/dostk/acnt`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=kt00004`
   ///

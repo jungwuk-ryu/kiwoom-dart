@@ -8,6 +8,7 @@ class StockInfoDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10001` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식기본정보요청`
   /// - Method/Path: `POST /api/dostk/stkinfo`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=01&apiId=ka10001`
   ///
@@ -33,6 +34,7 @@ class StockInfoDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10099` 호출 래퍼입니다.
   ///
+  /// - TR명: `종목정보 리스트`
   /// - Method/Path: `POST /api/dostk/stkinfo`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=01&apiId=ka10099`
   ///

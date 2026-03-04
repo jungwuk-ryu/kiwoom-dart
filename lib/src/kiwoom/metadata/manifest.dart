@@ -23,7 +23,7 @@ const KiwoomMetadataManifest kiwoomMetadataManifest = KiwoomMetadataManifest(
   docUrl: 'https://openapi.kiwoom.com/m/guide/apiguide?dummyVal=0',
   verifiedAt: '2026-03-05',
   endpointCount: 14,
-  signature: '-39a24b360ba7dae4',
+  signature: '-1f160e6d11ebf174',
 );
 
 /// 엔드포인트 메타데이터 집합의 서명을 계산합니다.

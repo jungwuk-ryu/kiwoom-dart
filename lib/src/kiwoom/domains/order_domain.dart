@@ -11,6 +11,7 @@ class OrderDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: kt10000` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식 매수주문`
   /// - Method/Path: `POST /api/dostk/ordr`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10000`
   ///
@@ -66,6 +67,7 @@ class OrderDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: kt10001` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식 매도주문`
   /// - Method/Path: `POST /api/dostk/ordr`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10001`
   ///
@@ -121,6 +123,7 @@ class OrderDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: kt10002` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식 정정주문`
   /// - Method/Path: `POST /api/dostk/ordr`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10002`
   ///
@@ -170,6 +173,7 @@ class OrderDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: kt10003` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식 취소주문`
   /// - Method/Path: `POST /api/dostk/ordr`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10003`
   ///

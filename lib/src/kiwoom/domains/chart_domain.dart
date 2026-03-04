@@ -8,6 +8,7 @@ class ChartDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10079` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식틱차트조회요청`
   /// - Method/Path: `POST /api/dostk/chart`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10079`
   ///
@@ -39,6 +40,7 @@ class ChartDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10080` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식분봉차트조회요청`
   /// - Method/Path: `POST /api/dostk/chart`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10080`
   ///
@@ -73,6 +75,7 @@ class ChartDomain extends KiwoomDomainBase {
 
   /// 키움증권 REST API `api-id: ka10081` 호출 래퍼입니다.
   ///
+  /// - TR명: `주식일봉차트조회요청`
   /// - Method/Path: `POST /api/dostk/chart`
   /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10081`
   ///

@@ -8,7 +8,7 @@ const EndpointProvenance _pKa10001 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=01&apiId=ka10001',
   verifiedAt: _verifiedAt,
   category: 'stock-info',
-  trName: 'Stock basic info',
+  trName: '주식기본정보요청',
 );
 
 const EndpointProvenance _pKa10099 = EndpointProvenance(
@@ -17,7 +17,7 @@ const EndpointProvenance _pKa10099 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=01&apiId=ka10099',
   verifiedAt: _verifiedAt,
   category: 'stock-info',
-  trName: 'Stock summary list',
+  trName: '종목정보 리스트',
 );
 
 const EndpointProvenance _pKa10004 = EndpointProvenance(
@@ -26,7 +26,7 @@ const EndpointProvenance _pKa10004 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=02&apiId=ka10004',
   verifiedAt: _verifiedAt,
   category: 'market-condition',
-  trName: 'Stock quote',
+  trName: '주식호가요청',
 );
 
 const EndpointProvenance _pKa10006 = EndpointProvenance(
@@ -35,7 +35,7 @@ const EndpointProvenance _pKa10006 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=02&apiId=ka10006',
   verifiedAt: _verifiedAt,
   category: 'market-condition',
-  trName: 'Stock price',
+  trName: '주식시분요청',
 );
 
 const EndpointProvenance _pKa10079 = EndpointProvenance(
@@ -44,7 +44,7 @@ const EndpointProvenance _pKa10079 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10079',
   verifiedAt: _verifiedAt,
   category: 'chart',
-  trName: 'Stock tick chart',
+  trName: '주식틱차트조회요청',
 );
 
 const EndpointProvenance _pKa10080 = EndpointProvenance(
@@ -53,7 +53,7 @@ const EndpointProvenance _pKa10080 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10080',
   verifiedAt: _verifiedAt,
   category: 'chart',
-  trName: 'Stock minute chart',
+  trName: '주식분봉차트조회요청',
 );
 
 const EndpointProvenance _pKa10081 = EndpointProvenance(
@@ -62,7 +62,7 @@ const EndpointProvenance _pKa10081 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=07&apiId=ka10081',
   verifiedAt: _verifiedAt,
   category: 'chart',
-  trName: 'Stock daily chart',
+  trName: '주식일봉차트조회요청',
 );
 
 const EndpointProvenance _pKa10075 = EndpointProvenance(
@@ -71,7 +71,7 @@ const EndpointProvenance _pKa10075 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=ka10075',
   verifiedAt: _verifiedAt,
   category: 'account',
-  trName: 'Unexecuted orders',
+  trName: '미체결요청',
 );
 
 const EndpointProvenance _pKa10076 = EndpointProvenance(
@@ -80,7 +80,7 @@ const EndpointProvenance _pKa10076 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=ka10076',
   verifiedAt: _verifiedAt,
   category: 'account',
-  trName: 'Executed orders',
+  trName: '체결요청',
 );
 
 const EndpointProvenance _pKt00004 = EndpointProvenance(
@@ -89,7 +89,7 @@ const EndpointProvenance _pKt00004 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=08&apiId=kt00004',
   verifiedAt: _verifiedAt,
   category: 'account',
-  trName: 'Account evaluation status',
+  trName: '계좌평가현황요청',
 );
 
 const EndpointProvenance _pKt10000 = EndpointProvenance(
@@ -98,7 +98,7 @@ const EndpointProvenance _pKt10000 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10000',
   verifiedAt: _verifiedAt,
   category: 'order',
-  trName: 'Buy order',
+  trName: '주식 매수주문',
 );
 
 const EndpointProvenance _pKt10001 = EndpointProvenance(
@@ -107,7 +107,7 @@ const EndpointProvenance _pKt10001 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10001',
   verifiedAt: _verifiedAt,
   category: 'order',
-  trName: 'Sell order',
+  trName: '주식 매도주문',
 );
 
 const EndpointProvenance _pKt10002 = EndpointProvenance(
@@ -116,7 +116,7 @@ const EndpointProvenance _pKt10002 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10002',
   verifiedAt: _verifiedAt,
   category: 'order',
-  trName: 'Modify order',
+  trName: '주식 정정주문',
 );
 
 const EndpointProvenance _pKt10003 = EndpointProvenance(
@@ -125,7 +125,7 @@ const EndpointProvenance _pKt10003 = EndpointProvenance(
       'https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10003',
   verifiedAt: _verifiedAt,
   category: 'order',
-  trName: 'Cancel order',
+  trName: '주식 취소주문',
 );
 
 /// 키움증권 REST 엔드포인트 메타데이터 모음입니다.
@@ -222,7 +222,6 @@ class KiwoomEndpoints {
       'stk_cd': 'stkCd',
       'tic_scope': 'ticScope',
       'upd_stkpc_tp': 'updStkpcTp',
-      'base_dt': 'baseDt',
     },
     headerParamMap: <String, String>{
       'cont-yn': 'contYn',
@@ -232,8 +231,7 @@ class KiwoomEndpoints {
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'ticScope', required: true),
       KiwoomEndpointParam(
-          name: 'updStkpcTp', required: false, defaultValue: '0'),
-      KiwoomEndpointParam(name: 'baseDt', required: false, defaultValue: ''),
+          name: 'updStkpcTp', required: true, defaultValue: '0'),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
@@ -249,6 +247,7 @@ class KiwoomEndpoints {
       'stk_cd': 'stkCd',
       'tic_scope': 'ticScope',
       'upd_stkpc_tp': 'updStkpcTp',
+      'base_dt': 'baseDt',
     },
     headerParamMap: <String, String>{
       'cont-yn': 'contYn',
@@ -258,7 +257,8 @@ class KiwoomEndpoints {
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'ticScope', required: true),
       KiwoomEndpointParam(
-          name: 'updStkpcTp', required: false, defaultValue: '0'),
+          name: 'updStkpcTp', required: true, defaultValue: '0'),
+      KiwoomEndpointParam(name: 'baseDt', required: false, defaultValue: ''),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
@@ -283,7 +283,7 @@ class KiwoomEndpoints {
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'baseDt', required: true),
       KiwoomEndpointParam(
-          name: 'updStkpcTp', required: false, defaultValue: '1'),
+          name: 'updStkpcTp', required: true, defaultValue: '1'),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
