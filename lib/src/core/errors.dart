@@ -1,3 +1,4 @@
+/// 키움 API 호출 실패의 기본 예외 타입입니다.
 class KiwoomApiError implements Exception {
   KiwoomApiError(
     this.message, {
@@ -18,6 +19,8 @@ class KiwoomApiError implements Exception {
   final Object? cause;
 
   @override
+
+  /// 오류 핵심 정보(message/status/apiId/requestId)를 문자열로 반환합니다.
   String toString() {
     final parts = <String>[message];
     if (statusCode != null) {
@@ -33,6 +36,7 @@ class KiwoomApiError implements Exception {
   }
 }
 
+/// 인증 실패(예: 토큰 누락/만료/유효하지 않음) 예외입니다.
 class KiwoomAuthenticationError extends KiwoomApiError {
   KiwoomAuthenticationError(
     super.message, {
@@ -45,6 +49,7 @@ class KiwoomAuthenticationError extends KiwoomApiError {
   });
 }
 
+/// 권한 부족(접근 거부) 예외입니다.
 class KiwoomAuthorizationError extends KiwoomApiError {
   KiwoomAuthorizationError(
     super.message, {
@@ -57,6 +62,7 @@ class KiwoomAuthorizationError extends KiwoomApiError {
   });
 }
 
+/// 입력값 검증 실패 예외입니다.
 class KiwoomValidationError extends KiwoomApiError {
   KiwoomValidationError(
     super.message, {
@@ -69,6 +75,7 @@ class KiwoomValidationError extends KiwoomApiError {
   });
 }
 
+/// 호출 한도 초과(HTTP 429 등) 예외입니다.
 class KiwoomRateLimitError extends KiwoomApiError {
   KiwoomRateLimitError(
     super.message, {
@@ -84,6 +91,7 @@ class KiwoomRateLimitError extends KiwoomApiError {
   final Duration? retryAfter;
 }
 
+/// 서버 오류(HTTP 5xx 등) 예외입니다.
 class KiwoomServerError extends KiwoomApiError {
   KiwoomServerError(
     super.message, {
@@ -96,6 +104,7 @@ class KiwoomServerError extends KiwoomApiError {
   });
 }
 
+/// 네트워크 계층 오류(SocketException 등) 예외입니다.
 class KiwoomNetworkError extends KiwoomApiError {
   KiwoomNetworkError(
     super.message, {
@@ -108,6 +117,7 @@ class KiwoomNetworkError extends KiwoomApiError {
   });
 }
 
+/// 타임아웃 오류 예외입니다.
 class KiwoomTimeoutError extends KiwoomApiError {
   KiwoomTimeoutError(
     super.message, {

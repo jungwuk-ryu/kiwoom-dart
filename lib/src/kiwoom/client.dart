@@ -10,6 +10,10 @@ import 'package:kiwoom_dart/src/kiwoom/domains/market_domain.dart';
 import 'package:kiwoom_dart/src/kiwoom/domains/order_domain.dart';
 import 'package:kiwoom_dart/src/kiwoom/domains/stock_info_domain.dart';
 
+/// 키움증권 REST API 클라이언트입니다.
+///
+/// 도메인별 래퍼(`stockInfo`, `market`, `chart`, `account`, `order`)와
+/// 저수준 호출(`invokeRaw`, `invokePrepared`)을 제공합니다.
 class KiwoomClient {
   KiwoomClient._({
     required TokenProvider tokenProvider,
@@ -30,6 +34,9 @@ class KiwoomClient {
           debug: options.debug,
         );
 
+  /// 앱키/시크릿키로 클라이언트를 생성합니다.
+  ///
+  /// 내부적으로 OAuth 토큰 발급(`POST /oauth2/token`)을 자동 갱신 방식으로 사용합니다.
   factory KiwoomClient.withCredentials({
     required String appKey,
     required String secretKey,
@@ -59,6 +66,7 @@ class KiwoomClient {
     );
   }
 
+  /// 이미 발급된 액세스 토큰으로 클라이언트를 생성합니다.
   factory KiwoomClient.withToken({
     required String token,
     KiwoomClientOptions options = const KiwoomClientOptions(),
@@ -71,6 +79,7 @@ class KiwoomClient {
     );
   }
 
+  /// 사용자 정의 [TokenProvider]로 클라이언트를 생성합니다.
   factory KiwoomClient.withTokenProvider({
     required TokenProvider tokenProvider,
     KiwoomClientOptions options = const KiwoomClientOptions(),
@@ -96,14 +105,25 @@ class KiwoomClient {
 
   bool _disposed = false;
 
+  /// 주문 안전 설정입니다.
   OrderSafetyOptions get orderSafety => _options.orderSafety;
 
+  /// 종목정보 도메인 API입니다.
   StockInfoDomain get stockInfo => _stockInfo ??= StockInfoDomain(this);
+
+  /// 시세 도메인 API입니다.
   MarketDomain get market => _market ??= MarketDomain(this);
+
+  /// 차트 도메인 API입니다.
   ChartDomain get chart => _chart ??= ChartDomain(this);
+
+  /// 계좌 도메인 API입니다.
   AccountDomain get account => _account ??= AccountDomain(this);
+
+  /// 주문 도메인 API입니다.
   OrderDomain get order => _order ??= OrderDomain(this);
 
+  /// [invokeRaw]와 동일한 단건 호출 별칭입니다.
   Future<KiwoomResponse<JsonMap>> requestOnce(
     KiwoomEndpointDefinition endpoint,
     JsonMap input, {
@@ -118,6 +138,10 @@ class KiwoomClient {
     );
   }
 
+  /// 엔드포인트 정의/입력으로 즉시 요청을 실행합니다.
+  ///
+  /// - 요청 준비: [prepareRequest]
+  /// - 전송 실행: [invokePrepared]
   Future<KiwoomResponse<JsonMap>> invokeRaw(
     KiwoomEndpointDefinition endpoint,
     JsonMap input, {
@@ -133,6 +157,12 @@ class KiwoomClient {
     return invokePrepared(prepared);
   }
 
+  /// 엔드포인트 정의/입력으로 전송 가능한 요청 객체를 생성합니다.
+  ///
+  /// - `input` 검증
+  /// - 기본값 적용
+  /// - `contYn`/`nextKey` 정규화
+  /// - 공식 body/header 키로 매핑
   KiwoomPreparedRequest prepareRequest(
     KiwoomEndpointDefinition endpoint,
     JsonMap input, {
@@ -153,6 +183,10 @@ class KiwoomClient {
     );
   }
 
+  /// 준비된 요청을 전송합니다.
+  ///
+  /// `KiwoomAuthenticationError` 발생 시 자동 갱신 토큰 프로바이더가 있으면
+  /// 1회 강제 갱신 후 동일 요청을 재시도합니다.
   Future<KiwoomResponse<JsonMap>> invokePrepared(
       KiwoomPreparedRequest request) async {
     _assertNotDisposed();
@@ -178,6 +212,13 @@ class KiwoomClient {
     }
   }
 
+  /// 연속조회 응답(`cont-yn`/`next-key`)을 따라 페이지를 순회합니다.
+  ///
+  /// 중단 조건:
+  /// - `hasContinuation == false`
+  /// - `next-key` 없음
+  /// - 동일 `next-key` 재등장
+  /// - `maxPages` 도달
   Stream<KiwoomResponse<JsonMap>> autoPager({
     required KiwoomEndpointDefinition endpoint,
     required JsonMap input,
@@ -226,6 +267,9 @@ class KiwoomClient {
     }
   }
 
+  /// 내부 HTTP 리소스를 해제합니다.
+  ///
+  /// 여러 번 호출해도 안전합니다.
   void dispose() {
     if (_disposed) {
       return;

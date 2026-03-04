@@ -1,8 +1,10 @@
 typedef JsonMap = Map<String, dynamic>;
 
+/// 키움 REST 대상 환경입니다.
 enum KiwoomEnv { prod, mock }
 
 extension KiwoomEnvX on KiwoomEnv {
+  /// 환경별 기본 API URL을 반환합니다.
   Uri get baseUri {
     switch (this) {
       case KiwoomEnv.prod:
@@ -13,6 +15,7 @@ extension KiwoomEnvX on KiwoomEnv {
   }
 }
 
+/// 키움 REST 응답 래퍼입니다.
 class KiwoomResponse<T> {
   KiwoomResponse({
     required this.headers,
@@ -24,6 +27,9 @@ class KiwoomResponse<T> {
   final T body;
   final int? statusCode;
 
+  /// 응답 헤더의 연속조회 여부(`cont-yn` 또는 `con-yn`)를 반환합니다.
+  ///
+  /// 값이 없으면 `N`을 반환합니다.
   String get contYn {
     final value = headers['cont-yn'] ?? headers['con-yn'];
     if (value == null || value.isEmpty) {
@@ -32,11 +38,18 @@ class KiwoomResponse<T> {
     return value.toUpperCase();
   }
 
+  /// 응답 헤더 `next-key` 값을 반환합니다.
+  ///
+  /// 값이 없으면 빈 문자열을 반환합니다.
   String get nextKey => headers['next-key'] ?? '';
 
+  /// 연속조회 가능 여부를 반환합니다.
+  ///
+  /// `contYn == 'Y'` 이고 `nextKey`가 비어 있지 않을 때 `true`입니다.
   bool get hasContinuation => contYn == 'Y' && nextKey.isNotEmpty;
 }
 
+/// 엔드포인트 입력 파라미터 정의입니다.
 class KiwoomEndpointParam {
   const KiwoomEndpointParam({
     required this.name,
@@ -49,6 +62,7 @@ class KiwoomEndpointParam {
   final Object? defaultValue;
 }
 
+/// 키움 엔드포인트 메타데이터 정의입니다.
 class KiwoomEndpointDefinition {
   const KiwoomEndpointDefinition({
     required this.methodName,
@@ -69,6 +83,7 @@ class KiwoomEndpointDefinition {
   final List<KiwoomEndpointParam> params;
 }
 
+/// 엔드포인트 공식 문서 출처 정보입니다.
 class EndpointProvenance {
   const EndpointProvenance({
     required this.source,
@@ -87,6 +102,7 @@ class EndpointProvenance {
   final String notes;
 }
 
+/// 전송 직전으로 정규화된 요청 표현입니다.
 class KiwoomPreparedRequest {
   const KiwoomPreparedRequest({
     required this.endpoint,
@@ -101,6 +117,7 @@ class KiwoomPreparedRequest {
   final Map<String, String> headers;
 }
 
+/// 속도 제한 설정입니다.
 class RateLimitOptions {
   const RateLimitOptions({
     this.requestsPerSecond = 2,
@@ -111,6 +128,7 @@ class RateLimitOptions {
   final int burst;
 }
 
+/// 재시도 정책입니다.
 class RetryPolicy {
   const RetryPolicy({
     this.maxRetries = 3,
@@ -125,6 +143,7 @@ class RetryPolicy {
   final double jitterRatio;
 }
 
+/// 주문 요청 사전검증 훅 컨텍스트입니다.
 class OrderRequestContext {
   const OrderRequestContext({
     required this.apiId,
@@ -141,6 +160,7 @@ class OrderRequestContext {
 
 typedef BeforeOrderHook = Future<void> Function(OrderRequestContext context);
 
+/// 주문 안전장치 설정입니다.
 class OrderSafetyOptions {
   const OrderSafetyOptions({
     this.maxOrderQuantity,
@@ -153,6 +173,7 @@ class OrderSafetyOptions {
   final BeforeOrderHook? beforeOrderHook;
 }
 
+/// 클라이언트 동작 옵션입니다.
 class KiwoomClientOptions {
   const KiwoomClientOptions({
     this.env = KiwoomEnv.mock,

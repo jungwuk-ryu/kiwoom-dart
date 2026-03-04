@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:kiwoom_dart/src/core/errors.dart';
 import 'package:kiwoom_dart/src/core/types.dart';
 
+/// 키움 OAuth 토큰 응답 모델입니다.
 class KiwoomToken {
   const KiwoomToken({
     required this.tokenType,
@@ -20,6 +21,12 @@ class KiwoomToken {
   final JsonMap raw;
 }
 
+/// 키움증권 REST OAuth 클라이언트입니다.
+///
+/// 공식 가이드 기준 인증 엔드포인트:
+/// - 토큰 발급: `POST /oauth2/token`
+/// - 토큰 폐기: `POST /oauth2/revoke`
+/// - 가이드: `https://openapi.kiwoom.com/m/guide/apiguide?dummyVal=0`
 class KiwoomAuth {
   KiwoomAuth({
     required this.appKey,
@@ -40,6 +47,14 @@ class KiwoomAuth {
 
   Uri get _baseUri => env.baseUri;
 
+  /// 액세스 토큰을 발급합니다.
+  ///
+  /// 요청 본문은 공식 필드 그대로 아래 키를 사용합니다.
+  /// - `grant_type`: `client_credentials`
+  /// - `appkey`
+  /// - `secretkey`
+  ///
+  /// 응답에서 `token`, `token_type`, `expires_dt`를 읽어 [KiwoomToken]을 반환합니다.
   Future<KiwoomToken> issueToken() async {
     final uri = _baseUri.resolve('/oauth2/token');
     final requestBody = <String, dynamic>{
@@ -89,6 +104,12 @@ class KiwoomAuth {
     );
   }
 
+  /// 액세스 토큰을 폐기합니다.
+  ///
+  /// 요청 본문은 공식 필드 그대로 아래 키를 사용합니다.
+  /// - `appkey`
+  /// - `secretkey`
+  /// - `token`
   Future<void> revokeToken(String token) async {
     final uri = _baseUri.resolve('/oauth2/revoke');
     final requestBody = <String, dynamic>{
@@ -119,6 +140,7 @@ class KiwoomAuth {
     _throwIfError(response.statusCode, body);
   }
 
+  /// 내부에서 소유한 HTTP 클라이언트를 정리합니다.
   void dispose() {
     if (_ownsClient) {
       _httpClient.close();

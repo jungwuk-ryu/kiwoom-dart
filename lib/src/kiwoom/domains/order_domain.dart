@@ -3,11 +3,36 @@ import 'package:kiwoom_dart/src/core/types.dart';
 import 'package:kiwoom_dart/src/kiwoom/domain_base.dart';
 import 'package:kiwoom_dart/src/kiwoom/metadata/endpoints.dart';
 
+/// 주문(국내주식) 도메인 API입니다.
 class OrderDomain extends KiwoomDomainBase {
   OrderDomain(super.client);
 
   final Set<String> _seenIdempotencyKeys = <String>{};
 
+  /// 키움증권 REST API `api-id: kt10000` 호출 래퍼입니다.
+  ///
+  /// - Method/Path: `POST /api/dostk/ordr`
+  /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10000`
+  ///
+  /// 파라미터 설명(공식 요청 항목 기준):
+  /// - `dmstStexTp`: 국내거래소구분 (`dmst_stex_tp`), `KRX`, `NXT`, `SOR`
+  /// - `stkCd`: 종목코드 (`stk_cd`)
+  /// - `ordQty`: 주문수량 (`ord_qty`)
+  /// - `trdeTp`: 매매구분 (`trde_tp`)
+  ///   - `0`: 보통, `3`: 시장가, `5`: 조건부지정가
+  ///   - `81`: 장마감후시간외, `61`: 장시작전시간외, `62`: 시간외단일가
+  ///   - `6`: 최유리지정가, `7`: 최우선지정가
+  ///   - `10`: 보통(IOC), `13`: 시장가(IOC), `16`: 최유리(IOC)
+  ///   - `20`: 보통(FOK), `23`: 시장가(FOK), `26`: 최유리(FOK)
+  ///   - `28`: 스톱지정가, `29`: 중간가, `30`: 중간가(IOC), `31`: 중간가(FOK)
+  /// - `ordUv`: 주문단가 (`ord_uv`)
+  /// - `condUv`: 조건단가 (`cond_uv`)
+  /// - `contYn`: 연속조회여부 (`cont-yn`)
+  /// - `nextKey`: 연속조회키 (`next-key`)
+  ///
+  /// 추가 안전 기능:
+  /// - `dryRun == true`면 원격 호출 없이 준비된 요청 본문/헤더를 반환합니다.
+  /// - `idempotencyKey`가 중복되면 `KiwoomValidationError`를 발생시킵니다.
   Future<KiwoomResponse<JsonMap>> buy({
     required String dmstStexTp,
     required String stkCd,
@@ -39,6 +64,30 @@ class OrderDomain extends KiwoomDomainBase {
     );
   }
 
+  /// 키움증권 REST API `api-id: kt10001` 호출 래퍼입니다.
+  ///
+  /// - Method/Path: `POST /api/dostk/ordr`
+  /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10001`
+  ///
+  /// 파라미터 설명(공식 요청 항목 기준):
+  /// - `dmstStexTp`: 국내거래소구분 (`dmst_stex_tp`), `KRX`, `NXT`, `SOR`
+  /// - `stkCd`: 종목코드 (`stk_cd`)
+  /// - `ordQty`: 주문수량 (`ord_qty`)
+  /// - `trdeTp`: 매매구분 (`trde_tp`)
+  ///   - `0`: 보통, `3`: 시장가, `5`: 조건부지정가
+  ///   - `81`: 장마감후시간외, `61`: 장시작전시간외, `62`: 시간외단일가
+  ///   - `6`: 최유리지정가, `7`: 최우선지정가
+  ///   - `10`: 보통(IOC), `13`: 시장가(IOC), `16`: 최유리(IOC)
+  ///   - `20`: 보통(FOK), `23`: 시장가(FOK), `26`: 최유리(FOK)
+  ///   - `28`: 스톱지정가, `29`: 중간가, `30`: 중간가(IOC), `31`: 중간가(FOK)
+  /// - `ordUv`: 주문단가 (`ord_uv`)
+  /// - `condUv`: 조건단가 (`cond_uv`)
+  /// - `contYn`: 연속조회여부 (`cont-yn`)
+  /// - `nextKey`: 연속조회키 (`next-key`)
+  ///
+  /// 추가 안전 기능:
+  /// - `dryRun == true`면 원격 호출 없이 준비된 요청 본문/헤더를 반환합니다.
+  /// - `idempotencyKey`가 중복되면 `KiwoomValidationError`를 발생시킵니다.
   Future<KiwoomResponse<JsonMap>> sell({
     required String dmstStexTp,
     required String stkCd,
@@ -70,6 +119,24 @@ class OrderDomain extends KiwoomDomainBase {
     );
   }
 
+  /// 키움증권 REST API `api-id: kt10002` 호출 래퍼입니다.
+  ///
+  /// - Method/Path: `POST /api/dostk/ordr`
+  /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10002`
+  ///
+  /// 파라미터 설명(공식 요청 항목 기준):
+  /// - `dmstStexTp`: 국내거래소구분 (`dmst_stex_tp`), `KRX`, `NXT`, `SOR`
+  /// - `origOrdNo`: 원주문번호 (`orig_ord_no`)
+  /// - `stkCd`: 종목코드 (`stk_cd`)
+  /// - `mdfyQty`: 정정수량 (`mdfy_qty`)
+  /// - `mdfyUv`: 정정단가 (`mdfy_uv`)
+  /// - `mdfyCondUv`: 정정조건단가 (`mdfy_cond_uv`)
+  /// - `contYn`: 연속조회여부 (`cont-yn`)
+  /// - `nextKey`: 연속조회키 (`next-key`)
+  ///
+  /// 추가 안전 기능:
+  /// - `dryRun == true`면 원격 호출 없이 준비된 요청 본문/헤더를 반환합니다.
+  /// - `idempotencyKey`가 중복되면 `KiwoomValidationError`를 발생시킵니다.
   Future<KiwoomResponse<JsonMap>> modify({
     required String dmstStexTp,
     required String origOrdNo,
@@ -101,6 +168,22 @@ class OrderDomain extends KiwoomDomainBase {
     );
   }
 
+  /// 키움증권 REST API `api-id: kt10003` 호출 래퍼입니다.
+  ///
+  /// - Method/Path: `POST /api/dostk/ordr`
+  /// - Guide: `https://openapi.kiwoom.com/m/guide/apiguide?jobTpCode=13&apiId=kt10003`
+  ///
+  /// 파라미터 설명(공식 요청 항목 기준):
+  /// - `dmstStexTp`: 국내거래소구분 (`dmst_stex_tp`), `KRX`, `NXT`, `SOR`
+  /// - `origOrdNo`: 원주문번호 (`orig_ord_no`)
+  /// - `stkCd`: 종목코드 (`stk_cd`)
+  /// - `cnclQty`: 취소수량 (`cncl_qty`), `0` 입력 시 잔량 전체 취소
+  /// - `contYn`: 연속조회여부 (`cont-yn`)
+  /// - `nextKey`: 연속조회키 (`next-key`)
+  ///
+  /// 추가 안전 기능:
+  /// - `dryRun == true`면 원격 호출 없이 준비된 요청 본문/헤더를 반환합니다.
+  /// - `idempotencyKey`가 중복되면 `KiwoomValidationError`를 발생시킵니다.
   Future<KiwoomResponse<JsonMap>> cancel({
     required String dmstStexTp,
     required String origOrdNo,
