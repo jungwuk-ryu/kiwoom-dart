@@ -140,7 +140,8 @@ class KiwoomClient {
     String? nextKey,
   }) {
     _assertNotDisposed();
-    final resolvedInput = _resolveInput(endpoint, input, contYn: contYn, nextKey: nextKey);
+    final resolvedInput =
+        _resolveInput(endpoint, input, contYn: contYn, nextKey: nextKey);
     final body = _buildMappedPayload(endpoint.bodyMap, resolvedInput);
     final headers = _buildMappedHeaders(endpoint.headerParamMap, resolvedInput);
 
@@ -152,7 +153,8 @@ class KiwoomClient {
     );
   }
 
-  Future<KiwoomResponse<JsonMap>> invokePrepared(KiwoomPreparedRequest request) async {
+  Future<KiwoomResponse<JsonMap>> invokePrepared(
+      KiwoomPreparedRequest request) async {
     _assertNotDisposed();
     try {
       return await _transport.post(
@@ -249,7 +251,8 @@ class KiwoomClient {
     }
 
     for (final param in endpoint.params) {
-      final hasValue = resolved.containsKey(param.name) && !_isMissing(resolved[param.name]);
+      final hasValue =
+          resolved.containsKey(param.name) && !_isMissing(resolved[param.name]);
       if (!hasValue && param.defaultValue != null) {
         resolved[param.name] = param.defaultValue;
       }
@@ -263,10 +266,13 @@ class KiwoomClient {
       }
     }
 
+    _normalizeContinuationInput(endpoint, resolved);
+
     return resolved;
   }
 
-  JsonMap _buildMappedPayload(Map<String, String> bodyMap, JsonMap resolvedInput) {
+  JsonMap _buildMappedPayload(
+      Map<String, String> bodyMap, JsonMap resolvedInput) {
     final mapped = <String, dynamic>{};
     for (final entry in bodyMap.entries) {
       final value = resolvedInput[entry.value];
@@ -301,6 +307,35 @@ class KiwoomClient {
       return value.isEmpty;
     }
     return false;
+  }
+
+  void _normalizeContinuationInput(
+    KiwoomEndpointDefinition endpoint,
+    JsonMap resolved,
+  ) {
+    final rawContYn = resolved['contYn'];
+    if (!_isMissing(rawContYn)) {
+      if (rawContYn is! String) {
+        throw KiwoomValidationError(
+          'contYn must be a string value (`Y` or `N`)',
+          apiId: endpoint.apiId,
+        );
+      }
+
+      final normalizedContYn = rawContYn.trim().toUpperCase();
+      if (normalizedContYn != 'Y' && normalizedContYn != 'N') {
+        throw KiwoomValidationError(
+          'contYn must be either `Y` or `N`',
+          apiId: endpoint.apiId,
+        );
+      }
+      resolved['contYn'] = normalizedContYn;
+    }
+
+    final rawNextKey = resolved['nextKey'];
+    if (!_isMissing(rawNextKey) && rawNextKey is! String) {
+      resolved['nextKey'] = rawNextKey.toString();
+    }
   }
 
   void _assertNotDisposed() {

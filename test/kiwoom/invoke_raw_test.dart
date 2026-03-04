@@ -4,20 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
 import 'package:test/test.dart';
-
-class _FakeTokenProvider implements TokenProvider {
-  _FakeTokenProvider(this.token);
-
-  String token;
-
-  @override
-  Future<String> getToken() async => token;
-
-  @override
-  Future<void> invalidate() async {
-    token = '';
-  }
-}
+import '../support/fake_token_provider.dart';
 
 void main() {
   group('KiwoomClient.invokeRaw', () {
@@ -36,7 +23,7 @@ void main() {
       });
 
       final client = KiwoomClient.withTokenProvider(
-        tokenProvider: _FakeTokenProvider('token-1'),
+        tokenProvider: FakeTokenProvider('token-1'),
         options: const KiwoomClientOptions(env: KiwoomEnv.mock),
         httpClient: mock,
       );
@@ -56,6 +43,55 @@ void main() {
       expect(response.statusCode, 200);
       expect(response.hasContinuation, false);
       expect(response.body['return_code'], 0);
+    });
+
+    test('normalizes lowercase contYn before sending headers', () async {
+      late http.Request captured;
+      final mock = MockClient((request) async {
+        captured = request;
+        return http.Response('{"return_code":0}', 200);
+      });
+
+      final client = KiwoomClient.withTokenProvider(
+        tokenProvider: FakeTokenProvider('token-1'),
+        options: const KiwoomClientOptions(env: KiwoomEnv.mock),
+        httpClient: mock,
+      );
+
+      await client.invokeRaw(
+        KiwoomEndpoints.getStockInfo,
+        <String, dynamic>{'stkCd': '005930'},
+        contYn: 'y',
+        nextKey: 'NEXT',
+      );
+
+      expect(captured.headers['cont-yn'], 'Y');
+      expect(captured.headers['next-key'], 'NEXT');
+    });
+
+    test('throws when contYn is not Y or N', () async {
+      var called = false;
+      final mock = MockClient((request) async {
+        called = true;
+        return http.Response('{"return_code":0}', 200);
+      });
+
+      final client = KiwoomClient.withTokenProvider(
+        tokenProvider: FakeTokenProvider('token-1'),
+        options: const KiwoomClientOptions(env: KiwoomEnv.mock),
+        httpClient: mock,
+      );
+
+      await expectLater(
+        () => client.invokeRaw(
+          KiwoomEndpoints.getStockInfo,
+          <String, dynamic>{'stkCd': '005930'},
+          contYn: 'invalid',
+        ),
+        throwsA(isA<KiwoomValidationError>()),
+      );
+
+      expect(called, false);
     });
   });
 }

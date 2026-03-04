@@ -4,20 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
 import 'package:test/test.dart';
-
-class _FakeTokenProvider implements TokenProvider {
-  _FakeTokenProvider(this.token);
-
-  String token;
-
-  @override
-  Future<String> getToken() async => token;
-
-  @override
-  Future<void> invalidate() async {
-    token = '';
-  }
-}
+import '../support/fake_token_provider.dart';
 
 void main() {
   group('KiwoomClient.autoPager', () {
@@ -60,7 +47,7 @@ void main() {
       });
 
       final client = KiwoomClient.withTokenProvider(
-        tokenProvider: _FakeTokenProvider('token'),
+        tokenProvider: FakeTokenProvider('token'),
         options: const KiwoomClientOptions(env: KiwoomEnv.mock),
         httpClient: mock,
       );
@@ -79,6 +66,41 @@ void main() {
       expect(continuationHeaders.first['next-key'], '');
       expect(continuationHeaders.last['cont-yn'], 'Y');
       expect(continuationHeaders.last['next-key'], 'NEXT-1');
+    });
+
+    test('normalizes startContYn to uppercase', () async {
+      late http.Request firstRequest;
+      var calls = 0;
+      final mock = MockClient((request) async {
+        calls += 1;
+        firstRequest = request;
+        return http.Response(
+          jsonEncode(<String, dynamic>{
+            'return_code': 0,
+            'items': <int>[1]
+          }),
+          200,
+          headers: const <String, String>{'cont-yn': 'N', 'next-key': ''},
+        );
+      });
+
+      final client = KiwoomClient.withTokenProvider(
+        tokenProvider: FakeTokenProvider('token'),
+        options: const KiwoomClientOptions(env: KiwoomEnv.mock),
+        httpClient: mock,
+      );
+
+      final pages = await client
+          .autoPager(
+            endpoint: KiwoomEndpoints.getStockInfo,
+            input: <String, dynamic>{'stkCd': '005930'},
+            startContYn: 'n',
+          )
+          .toList();
+
+      expect(calls, 1);
+      expect(pages, hasLength(1));
+      expect(firstRequest.headers['cont-yn'], 'N');
     });
   });
 }

@@ -2,20 +2,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kiwoom_open_api_rest/kiwoom_open_api_rest.dart';
 import 'package:test/test.dart';
-
-class _FakeTokenProvider implements TokenProvider {
-  _FakeTokenProvider(this.token);
-
-  String token;
-
-  @override
-  Future<String> getToken() async => token;
-
-  @override
-  Future<void> invalidate() async {
-    token = '';
-  }
-}
+import '../support/fake_token_provider.dart';
 
 void main() {
   group('OrderDomain safety', () {
@@ -27,7 +14,7 @@ void main() {
       });
 
       final client = KiwoomClient.withTokenProvider(
-        tokenProvider: _FakeTokenProvider('token'),
+        tokenProvider: FakeTokenProvider('token'),
         options: const KiwoomClientOptions(
           env: KiwoomEnv.mock,
           orderSafety: OrderSafetyOptions(maxOrderQuantity: 1000),
@@ -55,7 +42,7 @@ void main() {
       });
 
       final client = KiwoomClient.withTokenProvider(
-        tokenProvider: _FakeTokenProvider('token'),
+        tokenProvider: FakeTokenProvider('token'),
         options: const KiwoomClientOptions(env: KiwoomEnv.mock),
         httpClient: mock,
       );
@@ -84,7 +71,7 @@ void main() {
       final mock = MockClient((request) async => http.Response('{}', 200));
 
       final client = KiwoomClient.withTokenProvider(
-        tokenProvider: _FakeTokenProvider('token'),
+        tokenProvider: FakeTokenProvider('token'),
         options: const KiwoomClientOptions(
           env: KiwoomEnv.mock,
           orderSafety: OrderSafetyOptions(maxOrderAmount: 1000),

@@ -91,7 +91,8 @@ class KiwoomHttpClient {
 
     if (_debug) {
       // ignore: avoid_print
-      print('[kiwoom][request] ${request.method} $requestUri api-id=$apiId body=${request.body}');
+      print(
+          '[kiwoom][request] ${request.method} $requestUri api-id=$apiId body=${request.body}');
     }
 
     late http.Response response;
@@ -119,7 +120,8 @@ class KiwoomHttpClient {
 
     if (_debug) {
       // ignore: avoid_print
-      print('[kiwoom][response] status=${response.statusCode} headers=$normalizedHeaders body=$responseBody');
+      print(
+          '[kiwoom][response] status=${response.statusCode} headers=$normalizedHeaders body=$responseBody');
     }
 
     _throwIfHttpError(
@@ -299,11 +301,160 @@ class KiwoomHttpClient {
       return null;
     }
 
-    final seconds = int.tryParse(retryAfter);
-    if (seconds == null) {
+    final trimmed = retryAfter.trim();
+    final seconds = int.tryParse(trimmed);
+    if (seconds != null) {
+      if (seconds < 0) {
+        return null;
+      }
+      return Duration(seconds: seconds);
+    }
+
+    final retryAt = _parseHttpDate(trimmed);
+    if (retryAt == null) {
       return null;
     }
 
-    return Duration(seconds: seconds);
+    final now = DateTime.now().toUtc();
+    if (!retryAt.isAfter(now)) {
+      return Duration.zero;
+    }
+    return retryAt.difference(now);
+  }
+
+  DateTime? _parseHttpDate(String value) {
+    return _parseImfFixdate(value) ??
+        _parseRfc850Date(value) ??
+        _parseAsctimeDate(value);
+  }
+
+  DateTime? _parseImfFixdate(String value) {
+    final match = RegExp(
+      r'^[A-Za-z]{3}, (\d{2}) ([A-Za-z]{3}) (\d{4}) (\d{2}):(\d{2}):(\d{2}) GMT$',
+    ).firstMatch(value);
+    if (match == null) {
+      return null;
+    }
+
+    final day = int.tryParse(match.group(1)!);
+    final month = _parseMonth(match.group(2)!);
+    final year = int.tryParse(match.group(3)!);
+    final hour = int.tryParse(match.group(4)!);
+    final minute = int.tryParse(match.group(5)!);
+    final second = int.tryParse(match.group(6)!);
+    if (day == null ||
+        month == null ||
+        year == null ||
+        hour == null ||
+        minute == null ||
+        second == null) {
+      return null;
+    }
+
+    try {
+      return DateTime.utc(year, month, day, hour, minute, second);
+    } on ArgumentError {
+      return null;
+    }
+  }
+
+  int? _parseMonth(String shortName) {
+    switch (shortName) {
+      case 'Jan':
+        return 1;
+      case 'Feb':
+        return 2;
+      case 'Mar':
+        return 3;
+      case 'Apr':
+        return 4;
+      case 'May':
+        return 5;
+      case 'Jun':
+        return 6;
+      case 'Jul':
+        return 7;
+      case 'Aug':
+        return 8;
+      case 'Sep':
+        return 9;
+      case 'Oct':
+        return 10;
+      case 'Nov':
+        return 11;
+      case 'Dec':
+        return 12;
+    }
+    return null;
+  }
+
+  DateTime? _parseRfc850Date(String value) {
+    final match = RegExp(
+      r'^[A-Za-z]+, (\d{2})-([A-Za-z]{3})-(\d{2}) (\d{2}):(\d{2}):(\d{2}) GMT$',
+    ).firstMatch(value);
+    if (match == null) {
+      return null;
+    }
+
+    final day = int.tryParse(match.group(1)!);
+    final month = _parseMonth(match.group(2)!);
+    final twoDigitYear = int.tryParse(match.group(3)!);
+    final hour = int.tryParse(match.group(4)!);
+    final minute = int.tryParse(match.group(5)!);
+    final second = int.tryParse(match.group(6)!);
+    if (day == null ||
+        month == null ||
+        twoDigitYear == null ||
+        hour == null ||
+        minute == null ||
+        second == null) {
+      return null;
+    }
+
+    final year = _resolveRfc850Year(twoDigitYear);
+    try {
+      return DateTime.utc(year, month, day, hour, minute, second);
+    } on ArgumentError {
+      return null;
+    }
+  }
+
+  DateTime? _parseAsctimeDate(String value) {
+    final match = RegExp(
+      r'^[A-Za-z]{3} ([A-Za-z]{3})\s{1,2}(\d{1,2}) (\d{2}):(\d{2}):(\d{2}) (\d{4})$',
+    ).firstMatch(value);
+    if (match == null) {
+      return null;
+    }
+
+    final month = _parseMonth(match.group(1)!);
+    final day = int.tryParse(match.group(2)!);
+    final hour = int.tryParse(match.group(3)!);
+    final minute = int.tryParse(match.group(4)!);
+    final second = int.tryParse(match.group(5)!);
+    final year = int.tryParse(match.group(6)!);
+    if (month == null ||
+        day == null ||
+        hour == null ||
+        minute == null ||
+        second == null ||
+        year == null) {
+      return null;
+    }
+
+    try {
+      return DateTime.utc(year, month, day, hour, minute, second);
+    } on ArgumentError {
+      return null;
+    }
+  }
+
+  int _resolveRfc850Year(int twoDigitYear) {
+    final nowYear = DateTime.now().toUtc().year;
+    var resolved = (nowYear ~/ 100) * 100 + twoDigitYear;
+    if (resolved > nowYear + 50) {
+      resolved -= 100;
+    }
+    return resolved;
   }
 }
