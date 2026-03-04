@@ -21,7 +21,8 @@ Future<void> main() async {
       maxPages: 3,
     )) {
       // ignore: avoid_print
-      print('page hasContinuation=${page.hasContinuation} nextKey=${page.nextKey}');
+      print(
+          'page hasContinuation=${page.hasContinuation} nextKey=${page.nextKey}');
     }
   } finally {
     client.dispose();

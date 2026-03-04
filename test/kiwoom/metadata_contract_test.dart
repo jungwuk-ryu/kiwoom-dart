@@ -12,7 +12,8 @@ void main() {
     });
 
     test('api ids are unique and resolvable by map', () {
-      final apiIds = KiwoomEndpoints.all.map((endpoint) => endpoint.apiId).toList();
+      final apiIds =
+          KiwoomEndpoints.all.map((endpoint) => endpoint.apiId).toList();
       final uniqueApiIds = apiIds.toSet();
 
       expect(uniqueApiIds.length, apiIds.length);

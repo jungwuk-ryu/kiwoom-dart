@@ -120,8 +120,7 @@ const EndpointProvenance _pKt10003 = EndpointProvenance(
 class KiwoomEndpoints {
   const KiwoomEndpoints._();
 
-  static const KiwoomEndpointDefinition getStockInfo =
-      KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockInfo = KiwoomEndpointDefinition(
     methodName: 'getStockInfo',
     path: '/api/dostk/stkinfo',
     apiId: 'ka10001',
@@ -200,8 +199,7 @@ class KiwoomEndpoints {
     ],
   );
 
-  static const KiwoomEndpointDefinition getStockTick =
-      KiwoomEndpointDefinition(
+  static const KiwoomEndpointDefinition getStockTick = KiwoomEndpointDefinition(
     methodName: 'getStockTick',
     path: '/api/dostk/chart',
     apiId: 'ka10079',
@@ -218,7 +216,8 @@ class KiwoomEndpoints {
     params: <KiwoomEndpointParam>[
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'ticScope', required: true),
-      KiwoomEndpointParam(name: 'updStkpcTp', required: false, defaultValue: '0'),
+      KiwoomEndpointParam(
+          name: 'updStkpcTp', required: false, defaultValue: '0'),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
@@ -242,7 +241,8 @@ class KiwoomEndpoints {
     params: <KiwoomEndpointParam>[
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'ticScope', required: true),
-      KiwoomEndpointParam(name: 'updStkpcTp', required: false, defaultValue: '0'),
+      KiwoomEndpointParam(
+          name: 'updStkpcTp', required: false, defaultValue: '0'),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
@@ -266,7 +266,8 @@ class KiwoomEndpoints {
     params: <KiwoomEndpointParam>[
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'baseDt', required: true),
-      KiwoomEndpointParam(name: 'updStkpcTp', required: false, defaultValue: '1'),
+      KiwoomEndpointParam(
+          name: 'updStkpcTp', required: false, defaultValue: '1'),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],
@@ -431,7 +432,8 @@ class KiwoomEndpoints {
       KiwoomEndpointParam(name: 'stkCd', required: true),
       KiwoomEndpointParam(name: 'mdfyQty', required: true),
       KiwoomEndpointParam(name: 'mdfyUv', required: true),
-      KiwoomEndpointParam(name: 'mdfyCondUv', required: false, defaultValue: ''),
+      KiwoomEndpointParam(
+          name: 'mdfyCondUv', required: false, defaultValue: ''),
       KiwoomEndpointParam(name: 'contYn', required: false, defaultValue: 'N'),
       KiwoomEndpointParam(name: 'nextKey', required: false, defaultValue: ''),
     ],

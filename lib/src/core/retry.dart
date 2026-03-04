@@ -21,13 +21,15 @@ Future<T> withRetry<T>({
       }
 
       final multiplier = 1 << attempt;
-      var delay = Duration(milliseconds: policy.baseDelay.inMilliseconds * multiplier);
+      var delay =
+          Duration(milliseconds: policy.baseDelay.inMilliseconds * multiplier);
       if (delay > policy.maxDelay) {
         delay = policy.maxDelay;
       }
 
       if (policy.jitterRatio > 0) {
-        final jitterFraction = (random.nextDouble() * 2 - 1) * policy.jitterRatio;
+        final jitterFraction =
+            (random.nextDouble() * 2 - 1) * policy.jitterRatio;
         final jitterMs = (delay.inMilliseconds * jitterFraction).round();
         delay = Duration(milliseconds: max(0, delay.inMilliseconds + jitterMs));
       }

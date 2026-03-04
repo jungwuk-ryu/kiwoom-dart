@@ -26,7 +26,8 @@ class TokenBucketRateLimiter {
         return;
       }
 
-      final waitMs = (((1 - _tokens) / requestsPerSecond) * 1000).ceil().clamp(1, 1000);
+      final waitMs =
+          (((1 - _tokens) / requestsPerSecond) * 1000).ceil().clamp(1, 1000);
       final wakeTime = DateTime.now().add(Duration(milliseconds: waitMs));
       if (wakeTime.isAfter(deadline)) {
         throw KiwoomRateLimitError(
