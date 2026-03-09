@@ -13,6 +13,18 @@ extension KiwoomEnvX on KiwoomEnv {
         return Uri.parse('https://mockapi.kiwoom.com');
     }
   }
+
+  /// 환경별 기본 WebSocket URL을 반환합니다.
+  Uri get webSocketUri {
+    switch (this) {
+      case KiwoomEnv.prod:
+        return Uri.parse('wss://api.kiwoom.com:10000/api/dostk/websocket');
+      case KiwoomEnv.mock:
+        return Uri.parse(
+          'wss://mockapi.kiwoom.com:10000/api/dostk/websocket',
+        );
+    }
+  }
 }
 
 /// 키움 REST 응답 래퍼입니다.
@@ -177,6 +189,7 @@ class OrderSafetyOptions {
 class KiwoomClientOptions {
   const KiwoomClientOptions({
     this.env = KiwoomEnv.mock,
+    this.realtimeUri,
     this.timeout = const Duration(seconds: 30),
     this.retryPolicy = const RetryPolicy(),
     this.rateLimit = const RateLimitOptions(),
@@ -185,6 +198,7 @@ class KiwoomClientOptions {
   });
 
   final KiwoomEnv env;
+  final Uri? realtimeUri;
   final Duration timeout;
   final RetryPolicy retryPolicy;
   final RateLimitOptions rateLimit;
