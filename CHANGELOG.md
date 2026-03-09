@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-- Add the first production-ready WebSocket foundation with `LOGIN`, `PING`, `REG`, `REMOVE`, `REAL`, and condition-search support.
+- Add the first WebSocket foundation with `LOGIN`, `PING`, `REG`, `REMOVE`, `REAL`, and condition-search support.
 - Expose realtime frames and events through `KiwoomClient.realtime`, backed by mock-server coverage for connect, subscribe, condition search, and lifecycle flows.
 - Update package metadata, docs, example guidance, and production checklist for the `0.2.x` release line.
 
