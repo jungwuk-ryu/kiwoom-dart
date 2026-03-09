@@ -2,12 +2,12 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-Dart/Flutter wrapper for Kiwoom Open API REST.
+Dart/Flutter wrapper for Kiwoom Open API REST and WebSocket.
 
-## Important Notice
+## Release Notice
 
-- This package has not been published to pub.dev yet.
-- Real-world usage validation is not complete yet. Validate thoroughly in a safe environment before use.
+- `0.1.x` is the stable REST core release line.
+- Validate order-safety and environment settings in a safe environment before production use.
 
 ## Features
 
@@ -16,6 +16,7 @@ Dart/Flutter wrapper for Kiwoom Open API REST.
 - Raw invoke escape hatch for uncovered endpoints
 - Continuation paging helper (`cont-yn` / `next-key`)
 - Retry and rate-limit handling
+- WebSocket realtime connect/login, subscribe/remove, and condition search support
 - Order safety guards (`dryRun`, idempotency key, amount/quantity limits)
 - Official-doc provenance attached to each endpoint metadata item
 - Metadata manifest/signature verification for cleanroom traceability
@@ -37,6 +38,9 @@ final client = KiwoomClient.withCredentials(
 
 final quote = await client.market.getStockQuote(stkCd: '005930');
 print(quote.body);
+
+final conditions = await client.realtime.fetchConditionList();
+print(conditions.map((item) => item.name).toList());
 ```
 
 ## Development Validation
@@ -58,8 +62,34 @@ dart run tool/preflight.dart
 
 ## Status
 
-- v0.1.x: REST core MVP
-- WebSocket realtime support is planned for v0.2.x
+- v0.1.x: REST core release
+- v0.2.x: REST + WebSocket release line
+
+## Realtime Quick Start
+
+```dart
+final client = KiwoomClient.withCredentials(
+  appKey: appKey,
+  secretKey: secretKey,
+  options: const KiwoomClientOptions(env: KiwoomEnv.mock),
+);
+
+await client.realtime.connect();
+await client.realtime.register(
+  groupNo: '1',
+  data: const <KiwoomRealtimeRegistration>[
+    KiwoomRealtimeRegistration(
+      items: <String>['005930'],
+      types: <String>['0B'],
+    ),
+  ],
+);
+
+await for (final event in client.realtime.events) {
+  print('event ${event.type} ${event.item} ${event.values}');
+  break;
+}
+```
 
 ## Cleanroom Source Policy
 

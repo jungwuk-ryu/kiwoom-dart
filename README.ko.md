@@ -2,12 +2,12 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-키움 Open API REST용 Dart/Flutter 래퍼입니다.
+키움 Open API REST 및 WebSocket용 Dart/Flutter 래퍼입니다.
 
-## 중요 안내
+## 릴리즈 안내
 
-- 이 패키지는 아직 pub.dev에 배포되지 않았습니다.
-- 실사용 검증이 아직 충분하지 않습니다. 사용 전 모의투자/안전한 환경에서 충분히 검증하세요.
+- `0.1.x`는 안정화된 REST 코어 릴리즈 라인입니다.
+- 실전 사용 전에는 주문 안전 설정과 환경 구성을 모의투자/안전한 환경에서 검증하세요.
 
 ## 주요 기능
 
@@ -16,6 +16,7 @@
 - 미지원 엔드포인트를 위한 `invokeRaw` 호출
 - 연속 조회 보조 (`cont-yn` / `next-key`)
 - 재시도 및 속도 제한 처리
+- WebSocket 실시간 연결/로그인, 구독/해지, 조건검색 지원
 - 주문 안전 가드 (`dryRun`, 멱등성 키, 금액/수량 제한)
 - 엔드포인트 메타데이터별 공식 문서 출처 추적
 - 클린룸 추적성을 위한 메타데이터 매니페스트/서명 검증
@@ -37,6 +38,9 @@ final client = KiwoomClient.withCredentials(
 
 final quote = await client.market.getStockQuote(stkCd: '005930');
 print(quote.body);
+
+final conditions = await client.realtime.fetchConditionList();
+print(conditions.map((item) => item.name).toList());
 ```
 
 ## 개발 검증 절차
@@ -58,8 +62,34 @@ dart run tool/preflight.dart
 
 ## 상태
 
-- v0.1.x: REST 코어 MVP
-- WebSocket 실시간 지원은 v0.2.x에서 예정
+- v0.1.x: REST 코어 릴리즈
+- v0.2.x: REST + WebSocket 릴리즈 라인
+
+## 실시간 빠른 시작
+
+```dart
+final client = KiwoomClient.withCredentials(
+  appKey: appKey,
+  secretKey: secretKey,
+  options: const KiwoomClientOptions(env: KiwoomEnv.mock),
+);
+
+await client.realtime.connect();
+await client.realtime.register(
+  groupNo: '1',
+  data: const <KiwoomRealtimeRegistration>[
+    KiwoomRealtimeRegistration(
+      items: <String>['005930'],
+      types: <String>['0B'],
+    ),
+  ],
+);
+
+await for (final event in client.realtime.events) {
+  print('event ${event.type} ${event.item} ${event.values}');
+  break;
+}
+```
 
 ## 클린룸 소스 정책
 
