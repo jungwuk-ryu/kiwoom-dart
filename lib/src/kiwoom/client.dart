@@ -9,6 +9,7 @@ import 'package:kiwoom_dart/src/kiwoom/domains/chart_domain.dart';
 import 'package:kiwoom_dart/src/kiwoom/domains/market_domain.dart';
 import 'package:kiwoom_dart/src/kiwoom/domains/order_domain.dart';
 import 'package:kiwoom_dart/src/kiwoom/domains/stock_info_domain.dart';
+import 'package:kiwoom_dart/src/kiwoom/realtime.dart';
 
 /// 키움증권 REST API 클라이언트입니다.
 ///
@@ -22,6 +23,7 @@ class KiwoomClient {
     AutoRefreshTokenProvider? refreshableTokenProvider,
     KiwoomAuth? ownedAuth,
   })  : _options = options,
+        _tokenProvider = tokenProvider,
         _refreshableTokenProvider = refreshableTokenProvider,
         _ownedAuth = ownedAuth,
         _transport = KiwoomHttpClient(
@@ -95,6 +97,7 @@ class KiwoomClient {
   final AutoRefreshTokenProvider? _refreshableTokenProvider;
   final KiwoomAuth? _ownedAuth;
   final KiwoomClientOptions _options;
+  final TokenProvider _tokenProvider;
   final KiwoomHttpClient _transport;
 
   StockInfoDomain? _stockInfo;
@@ -102,6 +105,7 @@ class KiwoomClient {
   ChartDomain? _chart;
   AccountDomain? _account;
   OrderDomain? _order;
+  KiwoomRealtimeClient? _realtime;
 
   bool _disposed = false;
 
@@ -122,6 +126,15 @@ class KiwoomClient {
 
   /// 주문 도메인 API입니다.
   OrderDomain get order => _order ??= OrderDomain(this);
+
+  /// 실시간 WebSocket API입니다.
+  KiwoomRealtimeClient get realtime {
+    return _realtime ??= KiwoomRealtimeClient.internal(
+      tokenProvider: _tokenProvider,
+      uri: _options.realtimeUri ?? _options.env.webSocketUri,
+      timeout: _options.timeout,
+    );
+  }
 
   /// [invokeRaw]와 동일한 단건 호출 별칭입니다.
   Future<KiwoomResponse<JsonMap>> requestOnce(
@@ -275,6 +288,7 @@ class KiwoomClient {
       return;
     }
     _transport.dispose();
+    _realtime?.dispose();
     _ownedAuth?.dispose();
     _disposed = true;
   }
