@@ -1,6 +1,6 @@
 name: kiwoom_dart
 description: Dart/Flutter wrapper for Kiwoom Open API REST
-version: 0.1.0-dev.2
+version: 0.1.0
 homepage: https://github.com/jungwuk-ryu/kiwoom-dart
 repository: https://github.com/jungwuk-ryu/kiwoom-dart
 

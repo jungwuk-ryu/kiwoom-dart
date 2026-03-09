@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0
+
+- Promote the REST core from development preview to the first stable `0.1.x` release.
+- Keep the public REST surface, metadata verification, retry/rate-limit handling, and order-safety guards aligned with the verified test suite.
+
 ## 0.1.0-dev.2
 
 - Breaking: package name renamed from `kiwoom_open_api_rest` to `kiwoom_dart`.
