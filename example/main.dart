@@ -28,6 +28,10 @@ Future<void> main() async {
     // ignore: avoid_print
     print(quote.body);
 
+    final conditions = await client.realtime.fetchConditionList();
+    // ignore: avoid_print
+    print('condition_count=${conditions.length}');
+
     await for (final page in client.autoPager(
       endpoint: KiwoomEndpoints.getStockInfo,
       input: <String, dynamic>{'stkCd': '005930'},
@@ -36,6 +40,25 @@ Future<void> main() async {
       // ignore: avoid_print
       print(
           'page hasContinuation=${page.hasContinuation} nextKey=${page.nextKey}');
+    }
+
+    if ((Platform.environment['KIWOOM_ENABLE_REALTIME'] ?? 'false') == 'true') {
+      await client.realtime.connect();
+      await client.realtime.register(
+        groupNo: '1',
+        data: const <KiwoomRealtimeRegistration>[
+          KiwoomRealtimeRegistration(
+            items: <String>['005930'],
+            types: <String>['0B'],
+          ),
+        ],
+      );
+
+      final event = await client.realtime.events.first.timeout(
+        const Duration(seconds: 5),
+      );
+      // ignore: avoid_print
+      print('realtime ${event.type} ${event.item} ${event.values}');
     }
   } finally {
     client.dispose();
